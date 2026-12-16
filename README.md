@@ -59,7 +59,27 @@ enabled — so regenerating the token in Settings never breaks this plugin.
 
 **Motion** — `set_animation`, `set_timeline`, `follow_path`, `text_on_path`
 
-A file you only have view access to exposes the read tools and nothing else.
+**Build** — `get_build`, `start_build`, `add_screen`, `make_screen_size`
+
+**Local projects** — `recommend_build_stack`, `run_build`, `update_build`, `read_build_project`,
+`edit_build_project`, `verify_build_project`, `review_build_changes`, `get_build_services`,
+`suggest_build_service`
+
+For a local project, open a Build page in the desktop app and enable
+**Build → Pages (…) → MCP project access**. This lets connected clients
+read, edit, run and test this file's project until you turn access off or
+close the file. Review and undo a whole code request in Build. View-only
+files allow canvas inspection only.
+
+Ask your assistant which stack fits your pages. Review the suggestion in
+Build and choose any supported stack. A recommendation alone leaves the
+local project and any suggested services untouched.
+
+With a local Astro or Next.js project on Mac, your assistant can suggest
+npm packages, Supabase, Convex, an HTTPS API or a server variable. Review
+each change in **Packages & connections**. Enter keys there and keep them
+out of chat. Your project's server code and dependencies can read its
+configured variables. Use credentials intended for local development.
 
 ## Skills
 
@@ -94,9 +114,14 @@ connect is the third party** — when you use this with Claude, your design
 content goes to Anthropic under your agreement with them; Fountible neither
 routes nor stores it.
 
-Four tools do reach the network through Fountible or a provider, and are
-called out in the `fountible-import` skill: `import_url` (fetched via
-Fountible's proxy), the stock-image tools, `remove_background`, and
+Starting a framework project can download packages. Project code can also
+use the network when run. Browser checks start in a fresh session with local
+reads only. For an Astro or Next.js form test, **Run once** allows each listed
+submission once. Fountible can generate test accounts. Use a test backend,
+since server changes and messages persist after Undo. Saving code only
+replays read-only checks. The `fountible-import` skill covers other network calls
+including `import_url` (fetched via Fountible's proxy), the stock-image tools,
+`remove_background`, and
 `make_interactive` (a compact outline of the selected frame goes through
 Fountible's backend to a pattern classifier; offline it decides locally).
 
