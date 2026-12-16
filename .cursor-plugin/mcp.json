@@ -18,6 +18,8 @@
           "recommend_build_stack": "Suggest a Build stack",
           "get_build_services": "Inspect packages and connections",
           "suggest_build_service": "Suggest a package or connection",
+          "get_build_publishing": "Check hosting options",
+          "prepare_build_publish": "Prepare publishing for review",
           "run_build": "Run Build locally",
           "update_build": "Update local project from Build",
           "read_build_project": "Read local Build sources",

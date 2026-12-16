@@ -63,7 +63,7 @@ enabled — so regenerating the token in Settings never breaks this plugin.
 
 **Local projects** — `recommend_build_stack`, `run_build`, `update_build`, `read_build_project`,
 `edit_build_project`, `verify_build_project`, `review_build_changes`, `get_build_services`,
-`suggest_build_service`
+`suggest_build_service`, `get_build_publishing`, `prepare_build_publish`
 
 For a local project, open a Build page in the desktop app and enable
 **Build → Pages (…) → MCP project access**. This lets connected clients
@@ -74,6 +74,11 @@ files allow canvas inspection only.
 Ask your assistant which stack fits your pages. Review the suggestion in
 Build and choose any supported stack. A recommendation alone leaves the
 local project and any suggested services untouched.
+
+For publishing, your assistant can check hosting options and suggest a host.
+Review the files in **Build → Pages (…) → Publish**. **Save a copy** creates
+a local folder you can deploy through your own hosting account. The assistant
+cannot approve an upload or publish a site.
 
 With a local Astro or Next.js project on macOS or Windows, your assistant can suggest
 npm packages, Supabase, Convex, an HTTPS API or a server variable. Review
