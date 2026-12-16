@@ -120,7 +120,7 @@ That is not a retryable error. Tell the user they need edit access.
   user review it in Build. Never ask for secrets. Only start the project
   with `run_build` when the user requests it. Use `get_build` to check
   startup. Use `update_build` for design changes. Leave conflicts to the user.
-- For packages or backend connections on Mac, inspect `get_build_services`
+- For packages or backend connections on macOS or Windows, inspect `get_build_services`
   on the local Astro or Next.js project. Use `suggest_build_service` to
   propose one change. Stop for review in **Packages & connections**. Leave
   endpoint and credential entry to the user in Fountible. Keep values out

@@ -75,11 +75,17 @@ Ask your assistant which stack fits your pages. Review the suggestion in
 Build and choose any supported stack. A recommendation alone leaves the
 local project and any suggested services untouched.
 
-With a local Astro or Next.js project on Mac, your assistant can suggest
+With a local Astro or Next.js project on macOS or Windows, your assistant can suggest
 npm packages, Supabase, Convex, an HTTPS API or a server variable. Review
 each change in **Packages & connections**. Enter keys there and keep them
 out of chat. Your project's server code and dependencies can read its
 configured variables. Use credentials intended for local development.
+
+For Astro and Next.js, an assistant can prepare a numbered SQL migration
+such as `migrations/001_bookings.sql` or
+`supabase/migrations/20260101000000_bookings.sql`. Review the SQL before
+applying it through your database provider. Build saves the source file
+locally. Undo changes files only and leaves the database untouched.
 
 ## Skills
 
