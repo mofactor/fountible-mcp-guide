@@ -17,6 +17,13 @@ Every canvas tool takes an optional `file_key`. Omit it to hit the **focused**
 file. Only `loaded` files accept calls. Call `list_open_files` again whenever
 the user says "the other file" — focus moves.
 
+For each task, pin the `file_key` and look up its page with
+`read_canvas_outline({file_key, pagesOnly: true})`. Inspect that page with
+`read_canvas_outline({file_key, pageId: page_id})`. Pass its `page_id` on
+every top-level insert, including `insert_local_files`. This is required in
+multi-page files. Existing layer and parent IDs identify their own page.
+Reading a page does not change where a later insert goes.
+
 ## 2. A node's type IS an HTML tag
 
 `div`, `section`, `h1`, `p`, `img`, `svg`, `path`, `button`. There is no
