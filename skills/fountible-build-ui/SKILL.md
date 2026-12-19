@@ -115,6 +115,34 @@ ids the insert returned.
 - Arrows that join nothing (a callout, a decorative swoosh) stay inline SVG
   with `marker-end`.
 
+## The Fountible file thumbnail: 1024×768
+
+A Fountible file's thumbnail, also called its cover, is the small picture on
+that file's card in the file list. It is **one top-level frame of 1024×768**
+("File thumbnail" in the Frame tool's sizes): with `insert_html`, a root that is
+`w-[1024px] h-[768px]`. Never look up or borrow Figma's or any other app's cover
+size for it.
+
+This is only about a thumbnail or cover for a file or design itself. Anything
+else called a cover or thumbnail (an album or book cover, a video's thumbnail,
+the thumbnails or cover photo inside a design) is ordinary design work, with no
+question.
+
+| The request | Do |
+| --- | --- |
+| Names Fountible: "Fountible file thumbnail", "Fountible file cover" | Build it at 1024×768 without asking, or at their size if they give one |
+| Gives a size or names another place: "1920×1080", "a YouTube thumbnail", "a Figma cover" | Build that without asking |
+| Neither: "file thumbnail", "thumbnail", "cover", "cover for this file" | Ask the person first whether they mean the Fountible file thumbnail (1024×768) or something else, and build nothing until they answer |
+
+- If they mean something else, ask in one short line what it is for or what
+  size, unless their words or the canvas already say.
+- If an empty frame of exactly 1024×768 is selected or already on the page,
+  design inside it instead of adding another. It does not answer the question
+  above: a vague request still gets it.
+- No tool sets a file's thumbnail. When you finish, say the frame is not the
+  file's thumbnail yet: to set it, right-click the frame in Fountible and choose
+  **Set as file thumbnail**. Never say you set it.
+
 ## Finish the job
 
 `screenshot_node` to confirm it looks right, then `select_nodes` so the user's
