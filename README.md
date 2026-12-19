@@ -59,7 +59,7 @@ enabled — so regenerating the token in Settings never breaks this plugin.
 
 **Motion** — `set_animation`, `set_timeline`, `follow_path`, `text_on_path`
 
-**Build** — `get_build`, `start_build`, `add_screen`, `make_screen_size`
+**Build** — `get_build`, `start_build`, `add_screen`, `append_html`, `make_screen_size`
 
 **Local projects** — `recommend_build_stack`, `run_build`, `update_build`, `read_build_project`,
 `edit_build_project`, `verify_build_project`, `review_build_changes`, `get_build_services`,
@@ -98,6 +98,7 @@ locally. Undo changes files only and leaves the database untouched.
 | --- | --- |
 | `fountible-setup` | Getting connected, and every failure mode |
 | `fountible-canvas` | The document model — read this before any canvas work |
+| `fountible-build` | Build pages, responsive sizes, local projects, verification & publishing |
 | `fountible-build-ui` | Building new screens and sections |
 | `fountible-edit-design` | Changing what's already there |
 | `fountible-tokens` | Design tokens and the utilities they mint |

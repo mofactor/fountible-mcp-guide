@@ -14,6 +14,7 @@
           "get_build": "Inspect Build pages and status",
           "start_build": "Start a Build",
           "add_screen": "Add a Build page",
+          "append_html": "Append HTML inside a Build screen",
           "make_screen_size": "Create or edit a responsive size",
           "recommend_build_stack": "Suggest a Build stack",
           "get_build_services": "Inspect packages and connections",

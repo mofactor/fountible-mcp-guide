@@ -105,6 +105,7 @@ retry — the user needs edit access.
 | --- | --- |
 | See what's on the canvas | `read_canvas_outline`, then `read_node` |
 | Build something new | `insert_html` (→ `fountible-build-ui`) |
+| Build pages, routes, responsive sizes & local projects | `get_build`, `start_build`, `add_screen`, `append_html`, `make_screen_size` (→ `fountible-build`) |
 | A vector shape / icon / graphic | `insert_shape`, `insert_icon`, `insert_svg` |
 | Lines that join layers (a flowchart, user flow, site map, any diagram's arrows) | `connect_layers` (→ `fountible-build-ui`) |
 | Change something that exists | `edit_nodes` (→ `fountible-edit-design`) |
