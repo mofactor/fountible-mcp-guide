@@ -20,7 +20,7 @@
  * Zero runtime dependencies (Node ≥ 18: global fetch).
  */
 import { createInterface } from "node:readline";
-import { defaultDiscoveryFile, extractSseJson, flagValue, idsOf, NOT_RUNNING_HINT, resolveEndpoint, } from "./endpoint.js";
+import { createRwQueue, defaultDiscoveryFile, flagValue, forwardRequest, idsOf, isParallelReadMessage, NOT_RUNNING_HINT, resolveEndpoints, } from "./endpoint.js";
 const overrides = {
     url: flagValue(process.argv, "--url") ?? process.env.FOUNTIBLE_MCP_URL,
     token: flagValue(process.argv, "--token") ?? process.env.FOUNTIBLE_MCP_TOKEN,
@@ -45,41 +45,22 @@ function warn(message) {
     warnedOnce = true;
     process.stderr.write(`[fountible-mcp] ${message}\n`);
 }
-async function forward(line) {
-    let parsed;
-    try {
-        parsed = JSON.parse(line);
-    }
-    catch {
-        return; // Not JSON-RPC; nothing useful to answer.
-    }
+async function forward(line, parsed) {
     const ids = idsOf(parsed);
-    const endpoint = resolveEndpoint(overrides, discoveryFile);
-    if ("error" in endpoint) {
-        warn(endpoint.error);
-        writeError(ids, endpoint.error);
+    const endpoints = resolveEndpoints(overrides, discoveryFile);
+    if ("error" in endpoints) {
+        warn(endpoints.error);
+        writeError(ids, endpoints.error);
         return;
     }
-    let response;
-    try {
-        response = await fetch(endpoint.url, {
-            method: "POST",
-            headers: {
-                "content-type": "application/json",
-                accept: "application/json, text/event-stream",
-                authorization: `Bearer ${endpoint.token}`,
-            },
-            body: line,
-        });
-    }
-    catch {
+    const response = await forwardRequest(endpoints, line, parsed);
+    if (response === null) {
         warn(NOT_RUNNING_HINT);
         writeError(ids, NOT_RUNNING_HINT);
         return;
     }
     if (response.status === 202 || response.status === 204)
         return; // notification ack
-    const body = await response.text();
     if (!response.ok) {
         const message = response.status === 401
             ? "Fountible rejected the connector token — copy a fresh setup snippet from Settings → AI."
@@ -88,27 +69,26 @@ async function forward(line) {
         writeError(ids, message);
         return;
     }
-    if (body.trim().length === 0)
-        return;
-    const contentType = response.headers.get("content-type") ?? "";
-    if (contentType.includes("text/event-stream")) {
-        const json = extractSseJson(body);
-        if (json !== null)
-            writeOut(json);
-        return;
-    }
-    writeOut(body.trim());
+    if (response.body)
+        writeOut(response.body);
 }
-// Serialize forwarding so responses keep request order — MCP clients correlate
-// by id, but ordered output keeps logs sane and avoids interleaved writes.
-let chain = Promise.resolve();
+// Run consecutive read-only requests in parallel while strictly serializing
+// mutations and read-after-write boundaries.
+const queue = createRwQueue();
 const rl = createInterface({ input: process.stdin, terminal: false });
 rl.on("line", (line) => {
     const trimmed = line.trim();
     if (trimmed.length === 0)
         return;
-    chain = chain.then(() => forward(trimmed));
+    let parsed;
+    try {
+        parsed = JSON.parse(trimmed);
+    }
+    catch {
+        return; // Not JSON-RPC; nothing useful to answer.
+    }
+    void queue.enqueue(isParallelReadMessage(parsed), () => forward(trimmed, parsed));
 });
 rl.on("close", () => {
-    void chain.finally(() => process.exit(0));
+    void queue.drain().finally(() => process.exit(0));
 });
