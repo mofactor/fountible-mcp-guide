@@ -203,7 +203,7 @@ The sound is copied into the document, so a short-lived download link is fine.
 `sounds: [...]`: each item is an add (`url`), a change (`audioId` — only the
 fields you pass change), a file swap (`audioId` + `url`, keeping its placement,
 level and fades) or a delete (`audioId` + `remove: true`), and the whole call is
-one undo step that changes nothing if any item or download fails.
+one change: nothing happens if any item or download fails.
 `removeAudioIds` deletes several at once. Delete a sound to get rid of it —
 never mute it or turn it down — and change one by `audioId` instead of adding a
 second copy. To sync, pass `hitAt` (ms on the timeline) instead of `at`: the

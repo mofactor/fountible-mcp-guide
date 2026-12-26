@@ -1,6 +1,6 @@
 ---
 name: fountible-edit-design
-description: "Change existing Fountible layers — restyle, retext, recolor, reparent, duplicate, delete — batched into single undo steps with edit_nodes."
+description: "Change existing Fountible layers — restyle, retext, recolor, reparent, duplicate, delete — batched into single changes with edit_nodes."
 when_to_use: "TRIGGER on 'change the heading', 'make this dark', 'move that into the card', 'fix the spacing', 'delete the third column', 'bold that word', 'swap the gradient' — any modification to something already on a Fountible canvas."
 ---
 
@@ -19,8 +19,8 @@ hover states — and it looks like the design "broke for no reason".
 
 ## Batch, always
 
-One call with twenty ops is one undo step and one live update on the user's
-screen. Twenty calls is twenty of each. There is a per-call op cap; split only
+One call with twenty ops is one live update on the user's screen and one change
+to take back. Twenty calls is twenty of each. There is a per-call op cap; split only
 when you actually hit it.
 
 ## The ops
@@ -122,8 +122,8 @@ name, spot and place in the layer order, and looks the same. Use it when
 someone wants a still of a live or 3D layer (a file thumbnail, a poster frame)
 or a heavy group made light.
 
-- It is destructive: what was inside stops being editable. One undo brings it
-  back. Use the id the reply gives from then on.
+- It is destructive: what was inside stops being editable. The user can take it
+  back with ⌥⌘Z. Use the id the reply gives from then on.
 - The picture is what the layer shows right now, at 2×.
 - It refuses, with the reason, a layer that the timeline, an effect or a motion
   path moves, a mask or a layer under one, a main component, a slide, a section
@@ -237,7 +237,7 @@ property the first value is the default: what the main shows now. `property`
 names the property (default: its only variant property, else a new `Variant`;
 a name it doesn't have yet adds that property, such as `Size`), and `rename`
 takes `[{from, to}]` pairs for values it already has. Names it already has are
-kept, so calling it again with them just lists the previews. One undo step.
+kept, so calling it again with them just lists the previews.
 
 - **Style a value through its preview.** Every value but the default gets a
   preview beside the main on the component's canvas, and the reply lists each
@@ -275,7 +275,7 @@ names another value or `"nothing"` to stay), `changeTo` (a value name, or
 `transition`:
 `{type: "spring", time, bounce}` (default 0.3 s and 0.2),
 `{type: "ease", duration, curve}`, or `{type: "auto"}` for the pattern's own
-timing. One undo step.
+timing.
 
 - **Change and remove by id.** `update` takes `[{id, ...}]` and changes only
   the fields given; `remove` takes ids. A call with only `nodeId` lists a

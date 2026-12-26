@@ -5,7 +5,7 @@ editor. Read the design files you have open as Tailwind JSX, build screens from
 HTML, edit layers, author motion, and implement a design in your codebase.
 
 Every change lands **live** on the canvas, attributed like a collaborator's
-edit, and undoes as a single step.
+edit, and can be taken back there.
 
 > **Requires the Fountible desktop app**, running, with
 > **Settings → AI → AI connectors** switched on. The MCP server talks to

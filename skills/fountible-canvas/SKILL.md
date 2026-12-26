@@ -49,13 +49,14 @@ variable named `brand` renders as `var(--color-brand)` and gives you
 hardcodes `#3B82F6` when `--color-brand` exists has failed at its job. See
 `fountible-tokens`.
 
-## 5. One tool call = one undo step = one live change
+## 5. One tool call = one live change
 
-Every external call lands as exactly one entry in the user's undo stack and
-appears live on their canvas, attributed like a collaborator's edit.
+Every external call appears live on the user's canvas, attributed like a
+collaborator's edit. They take the latest one back with ⌥⌘Z (Ctrl+Alt+Z on
+Windows); their own ⌘Z undoes only their own edits, never yours.
 
 The consequence is the most important behavioral rule in this plugin:
-**batch**. Twenty separate `edit_nodes` calls is twenty undo steps and twenty
+**batch**. Twenty separate `edit_nodes` calls is twenty presses of ⌥⌘Z and twenty
 visible flickers on someone's screen. One call carrying twenty ops is one of
 each. Never loop a tool where a batch would do.
 

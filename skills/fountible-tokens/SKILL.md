@@ -55,7 +55,7 @@ Not a good reason: a one-off value used once.
 
 `edit_variable` `{variable, value?, name?, delete?}` — `variable` is the slug
 (or id, or exact name). It works on the whole file at once, like the
-Variables panel, and is one undo step:
+Variables panel, as one change:
 
 - `value` changes the token; every layer using it updates.
 - `name` renames it. The slug follows the new name and every class, text run,
