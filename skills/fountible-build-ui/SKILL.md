@@ -13,7 +13,8 @@ classes; Fountible converts it into native, fully editable layers.
 
 - **Pin the destination.** Look up the page with `read_canvas_outline({file_key, pagesOnly: true})`.
   Pass the same `file_key` and `page_id` on every new frame in the task.
-  Multi-page files require `page_id` for top-level inserts.
+  Multi-page files require `page_id` for top-level inserts. For a new page,
+  call `create_page({file_key, name})` first and use the `page_id` it returns.
 - **Use the document's own theme.** Call `list_variables_and_fonts` first and
   prefer `bg-brand` over `bg-[#0ea5e9]`. If it reports enabled team libraries,
   their tokens are not in that list yet — search with `list_library_assets` and

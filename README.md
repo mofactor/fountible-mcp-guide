@@ -49,7 +49,7 @@ enabled — so regenerating the token in Settings never breaks this plugin.
 `read_selection`, `list_variables_and_fonts`, `list_components`,
 `screenshot_node`, `search_icons`
 
-**Create** — `insert_html`, `insert_svg`, `insert_shape`, `insert_icon`,
+**Create** — `create_page`, `insert_html`, `insert_svg`, `insert_shape`, `insert_icon`,
 `insert_shader`, `import_url`, `search_stock_images`, `insert_stock_image`,
 `insert_component`, `connect_layers`
 

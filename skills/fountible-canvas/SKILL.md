@@ -24,6 +24,11 @@ every top-level insert, including `insert_local_files`. This is required in
 multi-page files. Existing layer and parent IDs identify their own page.
 Reading a page does not change where a later insert goes.
 
+When the user wants work on a new or separate page, call
+`create_page({file_key, name})` and use the `page_id` it returns. It adds an
+empty page and leaves the page the user has open alone. Don't stand in for a
+page with a section on an existing one.
+
 ## 2. A node's type IS an HTML tag
 
 `div`, `section`, `h1`, `p`, `img`, `svg`, `path`, `button`. There is no
@@ -105,6 +110,7 @@ retry — the user needs edit access.
 | Want to | Use |
 | --- | --- |
 | See what's on the canvas | `read_canvas_outline`, then `read_node` |
+| A new page in the Pages list | `create_page`, then inserts with its `page_id` |
 | Build something new | `insert_html` (→ `fountible-build-ui`) |
 | Build pages, routes, responsive sizes & local projects | `get_build`, `start_build`, `add_screen`, `append_html`, `make_screen_size` (→ `fountible-build`) |
 | A vector shape / icon / graphic | `insert_shape`, `insert_icon`, `insert_svg` |
