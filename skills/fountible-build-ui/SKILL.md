@@ -74,7 +74,7 @@ the face's own). Never build the walls by hand.
 | A primitive (rect, ellipse, polygon, star) | `insert_shape` | Stays parametric and re-editable |
 | Lines between layers: a flowchart, user flow, site map, org chart | Build the boxes, then `connect_layers` | Each line stays stuck to both layers when either moves |
 | Procedural texture | `insert_shader` | Mesh gradients, grain, halftone, liquid metal, ASCII |
-| A part that repeats (cards, pricing tiers, list rows) | Build them, then `create_component` | One main and linked copies, each keeping its own text and images (→ `fountible-edit-design`) |
+| A part that repeats (cards, pricing tiers, list rows) | Plain layers | A component only when the user asks for one or for a reusable part: `create_component` (→ `fountible-edit-design`) |
 | Versions of one part (a logo on light and dark, mark only; a button's sizes) | Build the base once, `create_component`, then `add_variants` | ONE component with a value per version, never a component each (→ `fountible-edit-design`) |
 | A component this file already has | `list_components`, then `insert_component` | A linked instance instead of a hand-built lookalike; `variant` places it at one of its values |
 | A photo | `search_stock_images` | Put the returned URL straight into an `<img src>` in your next `insert_html` — cheaper than a separate insert |

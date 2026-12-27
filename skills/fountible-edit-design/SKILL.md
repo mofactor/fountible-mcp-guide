@@ -187,6 +187,13 @@ and `read_node` show which frames are one.
 
 ## Reusable parts: `create_component`
 
+Only when the user asks for a component, variants or a reusable part, or for a
+film's clip that needs its own timeline. A part that merely repeats stays plain
+layers, in a design system file too: samples and options aren't final, and the
+user has to find and delete every extra component. Look with `list_components`
+first: a part like one the file has gets a new version (`add_variants`), not a
+second component.
+
 `create_component` turns one container (`nodeId`: a frame, stack or grid; a
 group is converted first, as ⌘⌥K does) into this file's own component, in
 place. Pass `copies` with the ids of near-identical layers elsewhere and each
