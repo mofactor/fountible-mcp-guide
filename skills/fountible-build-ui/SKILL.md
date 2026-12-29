@@ -20,7 +20,10 @@ classes; Fountible converts it into native, fully editable layers.
   their tokens are not in that list yet — search with `list_library_assets` and
   link what you need with `use_library_variable` (→ `fountible-tokens`).
 - **Desktop-first, around 1280px.** `md:` and `lg:` variants are fine and are
-  preserved as authored.
+  preserved as authored. On a website's Build page, 1280px is the width of the
+  content, not of the page: the page is as wide as the browser window, its
+  sections are `w-full`, and one centered layer inside each holds the rest (→
+  `fountible-build`, "How wide a page is", also for app screens).
 - **No `<script>`, no `<style>`.** Styling is classes.
 - **Every absolute/fixed full-cover layer must declare `pointer-events-none`
   (decorative) or `pointer-events-auto` (interactive).** The tool *rejects* the

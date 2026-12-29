@@ -173,7 +173,18 @@ page, from the canvas outline. In Preview and on shared links a click on the
 button then shows that frame from its start; the frame the button sits on
 starts over. Nothing is converted or moved. One per layer: calling again
 replaces it, and `frameId: "none"` removes it. `read_node` on the button says
-where it goes. It does not open web pages or other pages of the file.
+where it goes. In a build, `frameId` may be a frame of another of its pages;
+elsewhere it does not open other pages of the file.
+
+**A click that opens a website, an email or a phone number.** "Link the
+Instagram icon to my profile", "make the number call us": the same call with
+`goTo: {url}`, as people write it — `instagram.com/me`, `me@site.com`,
+`+90 555 123 45 67`. The answer gives the exact address it set. Only an address
+the user gave: ask for a missing one, never make one up. A layer has one link,
+so it takes the place of a link to a frame (and the other way round), and
+`frameId: "none"` removes it too. On the finished site a new link to a website
+opens in a new tab; `goTo: {url, newTab: false}` keeps it in the same one. Say
+`newTab` only when the user does.
 
 **Where the prototype begins** (Figma's "flow starting point"). "Start the
 prototype on this frame", "call this flow Checkout": call `make_interactive`

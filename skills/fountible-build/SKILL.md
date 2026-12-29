@@ -20,6 +20,31 @@ when_to_use: "TRIGGER on any request involving Fountible Build, website/app page
   `ops` (pass `pageId` from `get_build` if another page is currently open).
   Separate `edit_nodes` calls do not inherit that size lens.
 
+### How wide a page is
+
+A page's frame is as wide as the browser window: 1440 on the canvas, 1920 or
+more on a big screen. Build every page so it still looks right there.
+
+- **A website:** every section is `w-full` and carries its background and side
+  padding. Inside it, one layer named "Content" holds everything else at
+  `max-w-[1280px]`, centered. Header and footer too, so all the edges line up.
+  Only backgrounds, photos, videos, marquees and the like run edge to edge.
+- **An app, dashboard, board, chat or map screen** fills the window, with no
+  "Content" layer holding it in.
+- **The user comes first:** their words ("full width", "boxed"), a site they
+  showed, or how the Build's existing pages already do it.
+- When both would suit the site, build it centered and say in one line that it
+  can fill the screen instead. Don't stop to ask.
+
+```html
+<section data-layer-name="Features" class="w-full bg-zinc-950 px-6 py-16 md:px-10 lg:px-20 lg:py-24">
+  <div data-layer-name="Content" class="mx-auto flex w-full max-w-[1280px] flex-col gap-12">
+    <h2 data-layer-name="Title" class="text-4xl font-semibold text-white">Made for small teams</h2>
+    <p data-layer-name="Intro" class="text-lg text-zinc-400">Plan, share and ship from one place.</p>
+  </div>
+</section>
+```
+
 ## Local projects (`Run locally`)
 
 - For local code, ask the user to open a Build page and enable **MCP project
