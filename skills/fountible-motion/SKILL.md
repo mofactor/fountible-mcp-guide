@@ -188,8 +188,11 @@ the curve.
 ## Sound — `add_timeline_audio`
 
 Puts a voiceover, a music bed or a sound effect on a top-level frame's
-timeline from an **https link to the audio file itself** (MP3, WAV, M4A, OGG).
+timeline from an **https link to the audio file itself** (MP3, WAV, M4A, OGG,
+FLAC).
 The sound is copied into the document, so a short-lived download link is fine.
+A sound file on this computer goes in by its full `path` instead of `url`, up to
+25 MB, alone or in an item of `sounds`.
 
 - `at` is where it starts, in ms. The timeline grows to fit the sound.
 - Sounds overlap freely. Put music under a voice with `volume: 25` — volume is
@@ -238,6 +241,31 @@ image layer in the file with `{ name: "clip", nodeId }` and the code gets it as
 that stays on the right frame by itself. `startAt`, `trimStart`, `duration` and
 `loop` choose the frames, so a film exports exactly. The code layer keeps the
 file, so a layer placed only for this can be deleted. Clips play silent.
+
+An interactive layer plays its own sounds: list the files in `sounds` (a
+`name` and a `url`, a `path` on this computer, an `audioId` already on a film's
+timeline, or a built-in `synth`; MP3, WAV, M4A, OGG or FLAC, up to 60 seconds
+and 25 MB each, 120 seconds together), and the code sets them off:
+
+```js
+// sounds: [{ name: "tap", synth: "click" }, { name: "hum", url: "https://…/engine.flac" }]
+// settings: [{ key: "speed", kind: "number", default: 0.5, min: 0, max: 1 }]
+let hum = 0;
+function onInput(event, info) {
+  if (event.type === "keydown") info.play("tap", { rate: 0.95 + 0.1 * random(info.ms) });
+}
+function draw(ctx, t, info) {
+  if (info.live) {
+    hum = hum || info.play("hum", { loop: true, volume: 0.4 });
+    info.tune(hum, { rate: 1 + info.settings.speed });
+  }
+}
+```
+
+For a good game, pack many short sounds in one file and play each part with
+`from` and `length` (seconds), and vary `rate` a little so repeats don't sound
+the same. In a film they are silent: put a film's sounds on its timeline with
+`add_timeline_audio`.
 
 The tools appear only for people code layers are switched on for.
 
