@@ -72,7 +72,7 @@ the face's own). Never build the walls by hand.
 | --- | --- | --- |
 | A whole section or screen | `insert_html` | Layout, text, and structure in one call |
 | A known icon | `insert_icon` | Parametric — swappable in the inspector, stroke scales with resize |
-| Not sure of the icon's name | `search_icons` first | ~1,700 icons; guessing wastes a call |
+| Not sure of the icon's name | `search_icons` first | ~1,900 icons in Founticons, the default; Lucide's names work in it |
 | A complete graphic you already have | `insert_svg` | Takes an SVG string |
 | A primitive (rect, ellipse, polygon, star) | `insert_shape` | Stays parametric and re-editable |
 | Lines between layers: a flowchart, user flow, site map, org chart | Build the boxes, then `connect_layers` | Each line stays stuck to both layers when either moves |
@@ -85,8 +85,12 @@ the face's own). Never build the walls by hand.
 A shader layer is an ordinary frame afterwards: resize it, stack things on it,
 animate it.
 
-Inside `insert_html`, `data-icon="lucide:<name>"` on a sized element resolves
-to a parametric icon layer — cheaper than hand-writing the paths.
+Inside `insert_html`, `data-icon="founticons:<name>"` on a sized element
+resolves to a parametric icon layer — cheaper than hand-writing the paths. Pick
+one cut for the whole design with `data-icon-weight` (1, 1.5 or 2),
+`data-icon-corners` (0 to 3) and `data-icon-filled`. Use `lucide:`, `phosphor:`
+(with `data-icon-style`) or `tabler:` when the user asks for that set, or when
+the design you are adding to already uses it; never mix sets in one design.
 
 ## Diagrams: lines that stay stuck, `connect_layers`
 
