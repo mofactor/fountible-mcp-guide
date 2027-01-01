@@ -234,6 +234,9 @@ change before it lands: an error names the line, so fix it with
 it inside a film's frame and it draws the timeline's time. With
 `interactive: true`, viewers can drive it in Preview and shared links through
 `onInput`; press its controls with `try_code_input` before calling it done.
+For a full-screen button, call `info.toggleFullscreen()` from `onInput` on its
+press, and draw the button only while that function is there (`info.isFullscreen`
+says which way it goes).
 
 Real footage and photos go inside a code layer through `media`: name a video or
 image layer in the file with `{ name: "clip", nodeId }` and the code gets it as
