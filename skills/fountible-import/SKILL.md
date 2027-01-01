@@ -13,7 +13,9 @@ native, editable nodes — the same pipeline as pasting a URL into the app. Not 
 screenshot.
 
 Public `http(s)` only; private and internal hosts are blocked. Large pages take
-several seconds. A URL that resolves to an image inserts as an image layer.
+several seconds. A URL that resolves to an image inserts as an image layer, and
+a link to a video file (MP4, WebM or MOV, up to 100 MB) as a video layer. When a
+service gives several links to one file, pass the full-size one, never a preview.
 
 **The workflow is import → read → keep → delete the rest:**
 
