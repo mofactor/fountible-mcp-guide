@@ -52,6 +52,7 @@
           "edit_nodes": "Edit layers",
           "edit_code_layer": "Edit code layer",
           "try_code_input": "Try code layer input",
+          "finish_full_app": "Publish a full app update",
           "create_variable": "Create variable",
           "edit_variable": "Edit variable",
           "use_library_variable": "Link a library token",

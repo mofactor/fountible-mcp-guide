@@ -59,6 +59,11 @@ enabled — so regenerating the token in Settings never breaks this plugin.
 
 **Motion** — `set_animation`, `set_timeline`, `follow_path`, `text_on_path`
 
+**Full apps** — `finish_full_app` builds an existing app from its prepared
+folder on this computer. It updates the frame and cover, then uploads the
+playable copy and syncs working files with the design. Anyone who can
+already play the app through a link gets the update. Sharing stays the same.
+
 **Build** — `get_build`, `start_build`, `add_screen`, `append_html`, `make_screen_size`
 
 **Local projects** — `recommend_build_stack`, `run_build`, `update_build`, `read_build_project`,

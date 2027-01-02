@@ -105,6 +105,16 @@ Only `list_open_files`, `read_canvas_outline`, `read_node`, `read_selection`,
 `select_nodes`; every write answers `Unknown tool "…" for this file.` Don't
 retry — the user needs edit access.
 
+## 10. Publish an existing full app
+
+When the user asks to publish prepared changes, find the `[full app]` layer
+and confirm it with `read_node`. Call `finish_full_app({file_key, id})` on the
+desktop with the matching local folder. The cover is taken after 3 seconds
+unless you pass steps such as `steps: [{wait: 1200}]`. The tool updates the
+frame and existing links. If the upload is still in progress, keep the file
+open and check `read_node` for the current build's playable copy before
+reporting it live.
+
 ## Which tool
 
 | Want to | Use |
